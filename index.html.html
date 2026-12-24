@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大学综合英语1 拼写练习｜500题词库</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:#f4f7fa;padding:16px;color:#1e293b;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.container{max-width:780px;width:100%;margin:0 auto;background:#fff;border-radius:24px;padding:24px 22px;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+h1{text-align:center;margin-bottom:20px;font-size:1.8rem;font-weight:600;letter-spacing:-.02em;color:#0f172a}
+
+.edit-area{background:#f8fafc;padding:16px;border-radius:16px;margin-bottom:18px;border:1px solid #e2e8f0}
+.edit-area .tip{font-size:.85rem;color:#64748b;margin-bottom:6px;font-weight:500}
+.edit-area textarea{width:100%;height:160px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:12px;font-size:.85rem;font-family:'SF Mono','Fira Code',monospace;line-height:1.5;margin:6px 0 12px;resize:vertical;background:#fff;transition:border .15s}
+.edit-area textarea:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.edit-btn{padding:10px 16px;border:none;border-radius:10px;background:#22c55e;color:#fff;cursor:pointer;font-size:.9rem;font-weight:600;margin:4px 6px 4px 0;transition:background .15s,transform .1s}
+.edit-btn:hover{background:#16a34a;transform:translateY(-1px)}
+.gen-btn{background:#8b5cf6}
+.gen-btn:hover{background:#7c3aed}
+.clear-btn{background:#ef4444}
+.clear-btn:hover{background:#dc2626}
+.dirty-hint{display:none;font-size:.8rem;color:#b45309;background:#fef3c7;padding:6px 10px;border-radius:8px;margin-bottom:8px;border-left:4px solid #f59e0b}
+.dirty-hint.show{display:block}
+.save-hint{font-size:.75rem;color:#64748b;margin-left:6px}
+
+.mode-bar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.mode-btn{flex:1 1 120px;padding:12px 8px;border:none;border-radius:14px;background:#e9eef4;font-size:1rem;font-weight:500;color:#1e293b;cursor:pointer;transition:all .15s;box-shadow:0 2px 4px rgba(0,0,0,.02)}
+.mode-btn.active{background:#2563eb;color:#fff;box-shadow:0 6px 12px rgba(37,99,235,.25)}
+.mode-btn:hover{background:#d9e2ec}
+.mode-btn.active:hover{background:#1d4ed8}
+
+.info-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-weight:500;background:#f8fafc;padding:8px 18px;border-radius:40px;font-size:1rem}
+.info-row span{font-weight:600;color:#0f172a}
+.toggle-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.toggle-btn{padding:8px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:.85rem;font-weight:500;color:#475569;cursor:pointer;transition:all .15s}
+.toggle-btn:hover{background:#f1f5f9}
+.toggle-btn.active{background:#2563eb;color:#fff;border-color:#2563eb}
+
+.question-box{background:#f9fcff;padding:24px 20px;border-radius:20px;margin-bottom:18px;border:1px solid #e2e8f0}
+.chinese-meaning,.sentence-text{font-size:1.35rem;font-weight:500;margin-bottom:20px;color:#0b2b4f;word-break:break-word;border-left:6px solid #2563eb;padding-left:18px;position:relative}
+.speak-btn{position:absolute;right:0;top:50%;transform:translateY(-50%);background:#e9eef4;border:none;border-radius:50%;width:38px;height:38px;font-size:1.1rem;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.speak-btn:hover{background:#2563eb;color:#fff;transform:translateY(-50%) scale(1.08)}
+.mode-tip{font-size:.8rem;color:#64748b;margin:-8px 0 16px 24px;font-style:italic}
+
+.answer-area{min-height:72px;border:2px dashed #b9c7da;border-radius:16px;padding:12px 14px;margin-bottom:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff;transition:background .2s}
+.letter-item,.word-piece{padding:8px 14px;border-radius:12px;font-size:1.2rem;font-weight:500;cursor:pointer;user-select:none;line-height:1.4;display:inline-flex;align-items:center;justify-content:center;transition:transform .1s,background .15s}
+.letter-item,.word-piece{background:#2563eb;color:#fff;box-shadow:0 3px 6px rgba(37,99,235,.2)}
+.letter-item:hover,.word-piece:hover{background:#1e4fd8;transform:scale(1.02)}
+
+.answer-area .letter-item,
+.answer-area .word-piece{background:#10b981;box-shadow:0 3px 6px rgba(16,185,129,.25)}
+.answer-area .letter-item:hover,
+.answer-area .word-piece:hover{background:#059669}
+
+.punct-fixed{padding:8px 2px;color:#64748b;font-size:1.2rem;font-weight:500;user-select:none;display:inline-flex;align-items:center;justify-content:center;margin-left:-6px}
+
+.letter-placeholder{display:inline-block;min-width:30px;height:38px;border:2px dashed #cbd5e1;border-radius:10px;background:#f8fafc}
+
+.option-pool{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;min-height:52px;align-items:center}
+
+.feedback{padding:14px 18px;border-radius:14px;margin:12px 0 6px;font-weight:500;font-size:1rem;transition:all .2s}
+.correct{background:#dcfce7;color:#166534;border-left:6px solid #22c55e}
+.wrong{background:#fee2e2;color:#991b1b;border-left:6px solid #ef4444}
+
+.ctrl-bar{display:flex;gap:14px;margin-top:10px}
+.ctrl-btn{flex:1;padding:14px 10px;border:none;border-radius:16px;background:#2563eb;color:#fff;font-size:1rem;font-weight:600;cursor:pointer;transition:background .15s,transform .1s;box-shadow:0 6px 12px rgba(37,99,235,.25)}
+.ctrl-btn:hover{background:#1d4ed8;transform:translateY(-2px)}
+.ctrl-btn:active{transform:translateY(1px)}
+.ctrl-btn:disabled{background:#94a3b8;cursor:not-allowed;opacity:.6;transform:none;box-shadow:none}
+.ctrl-btn:disabled:hover{background:#94a3b8;transform:none}
+
+.empty-pool-message{color:#94a3b8;font-style:italic}
+
+.wrong-book{background:#fef2f2;border:1px solid #fecaca;border-radius:14px;padding:12px 14px;margin-top:14px;display:none}
+.wrong-book.show{display:block}
+.wrong-book h4{font-size:.95rem;color:#991b1b;margin-bottom:8px;font-weight:600}
+.wrong-item{display:inline-block;background:#fff;border:1px solid #fecaca;border-radius:8px;padding:6px 10px;margin:4px 6px 4px 0;font-size:.85rem;cursor:pointer;transition:all .15s}
+.wrong-item:hover{background:#fee2e2;border-color:#ef4444}
+.wrong-item .w-en{font-weight:600;color:#991b1b}
+.wrong-item .w-cn{color:#64748b;margin-left:6px;font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>大学综合英语1 拼写练习</h1>
+
+  <div class="edit-area">
+    <div class="tip">📝 单词库：一行一个，格式 → 英文,中文释义</div>
+    <textarea id="wordText"></textarea>
+    <div class="tip">📝 句子库：一行一句，格式 → 英文句子|中文提示</div>
+    <textarea id="sentText"></textarea>
+    <div class="dirty-hint" id="dirtyHint">⚠️ 词库有未加载的修改，请点击「✅ 加载词库」生效</div>
+    <br>
+    <button class="edit-btn gen-btn" id="genSentBtn">✨ 根据单词批量生成配套句子</button>
+    <button class="edit-btn" id="loadLibBtn">✅ 加载词库（修改后点这里生效）</button>
+    <button class="edit-btn clear-btn" id="clearStorageBtn">🗑 清空本地存档</button>
+    <span class="save-hint" id="saveHint"></span>
+  </div>
+
+  <div class="mode-bar">
+    <button class="mode-btn active" data-mode="word">单词拼字母</button>
+    <button class="mode-btn" data-mode="sentence">句子拼单词</button>
+  </div>
+
+  <div class="toggle-row">
+    <button class="toggle-btn active" id="orderSeqBtn">📋 顺序出题</button>
+    <button class="toggle-btn" id="orderRandBtn">🔀 随机出题</button>
+  </div>
+
+  <div class="info-row">
+    <div>得分：<span id="score">0</span></div>
+    <div>进度：<span id="progress">0/0</span></div>
+  </div>
+  <div class="question-box">
+    <div id="questionContent"></div>
+    <div id="answerArea" class="answer-area"></div>
+    <div id="optionPool" class="option-pool"></div>
+  </div>
+  <div id="feedback" class="feedback" style="display:none;"></div>
+  <div class="ctrl-bar">
+    <button class="ctrl-btn" id="nextBtn">下一题 →</button>
+    <button class="ctrl-btn" id="resetBtn">↻ 重置本题</button>
+  </div>
+
+  <div class="wrong-book" id="wrongBook">
+    <h4>📕 错题本（点击可跳转重做）</h4>
+    <div id="wrongList"></div>
+  </div>
+</div>
+
+<script>
+const LS_KEYS = {
+  wordText: "eng_spell_word_text",
+  sentText: "eng_spell_sent_text",
+  mode: "eng_spell_mode",
+  order: "eng_spell_order",
+  wrong: "eng_spell_wrong"
+};
+
+let WORD_LIST = [];
+let SENTENCE_LIST = [];
+let currentMode = "word";
+let orderMode = "seq";
+let score = 0;
+let currentIndex = 0;
+let questionOrder = [];
+let wrongBook = [];
+
+let targetArr = [];
+let poolArr = [];
+let answerSlots = [];
+let nextId = 1;
+let answered = false;
+let audioCtx = null;
+let finished = false;
+
+const wordTextEl = document.getElementById("wordText");
+const sentTextEl = document.getElementById("sentText");
+const scoreSpan = document.getElementById("score");
+const progressSpan = document.getElementById("progress");
+const questionContent = document.getElementById("questionContent");
+const answerArea = document.getElementById("answerArea");
+const optionPool = document.getElementById("optionPool");
+const feedbackDiv = document.getElementById("feedback");
+const dirtyHint = document.getElementById("dirtyHint");
+const nextBtn = document.getElementById("nextBtn");
+const resetBtn = document.getElementById("resetBtn");
+const saveHint = document.getElementById("saveHint");
+const wrongBookEl = document.getElementById("wrongBook");
+const wrongListEl = document.getElementById("wrongList");
+
+function lsGet(key, fallback = "") {
+  try { const v = localStorage.getItem(key); return v === null ? fallback : v; }
+  catch (e) { return fallback; }
+}
+function lsSet(key, val) {
+  try { localStorage.setItem(key, val); return true; }
+  catch (e) { return false; }
+}
+function lsRemove(key) {
+  try { localStorage.removeItem(key); } catch (e) {}
+}
+
+let loadedWordText = "";
+let loadedSentText = "";
+
+function markLoaded() {
+  loadedWordText = wordTextEl.value;
+  loadedSentText = sentTextEl.value;
+  dirtyHint.classList.remove("show");
+  const ok = lsSet(LS_KEYS.wordText, wordTextEl.value) && lsSet(LS_KEYS.sentText, sentTextEl.value);
+  saveHint.textContent = ok ? "✅ 已自动保存" : "⚠️ 保存失败";
+  setTimeout(() => { saveHint.textContent = ""; }, 2000);
+}
+
+function checkDirty() {
+  const dirty = wordTextEl.value !== loadedWordText || sentTextEl.value !== loadedSentText;
+  dirtyHint.classList.toggle("show", dirty);
+}
+
+wordTextEl.addEventListener("input", checkDirty);
+sentTextEl.addEventListener("input", checkDirty);
+
+function getTextbookSentence(word, cn) {
+  const map = {
+    "abandon": "We should not abandon our dreams|我们不应当放弃梦想",
+    "acquire": "Students acquire knowledge through learning|学生通过学习获取知识",
+    "adequate": "We need adequate preparation for the exam|我们需要为考试做好充分准备",
+    "analyze": "We analyze the problem carefully before making decisions|我们在做决定前仔细分析问题",
+    "approach": "This is a useful approach to language learning|这是一种有效的语言学习方法",
+    "assess": "Teachers assess students' progress regularly|老师定期评估学生的学习进展",
+    "assume": "We cannot assume that everything will go well|我们不能假定一切都会顺利",
+    "authority": "You should follow the guidance of the authority|你应当遵从权威的指引",
+    "available": "There are many useful resources available online|网上有很多可用的学习资源",
+    "benefit": "Reading regularly will benefit your vocabulary|坚持阅读有益于你的词汇积累",
+    "circumstance": "We must stay calm under any circumstance|在任何情况下我们都要保持冷静",
+    "consequence": "Think carefully about the consequence of your choice|仔细考虑你的选择带来的后果",
+    "considerable": "He made considerable progress this term|这学期他取得了相当大的进步",
+    "contribute": "Everyone can contribute to the group discussion|每个人都可以为小组讨论出一份力",
+    "convince": "I tried to convince him of the importance of practice|我努力说服他练习的重要性",
+    "demonstrate": "The example can demonstrate the rule clearly|这个例子可以清晰展示这条规则",
+    "efficient": "An efficient plan saves much time|高效的计划能节省大量时间",
+    "eliminate": "We try to eliminate unnecessary mistakes|我们努力避免不必要的错误",
+    "emphasize": "Professors emphasize the value of independent thinking|教授强调独立思考的价值",
+    "establish": "They hope to establish a good learning habit|他们希望养成良好的学习习惯",
+    "evaluate": "We evaluate our work after finishing the task|任务完成后我们评估自己的成果",
+    "furthermore": "The book is useful; furthermore, it is easy to read|这本书很实用，而且通俗易懂",
+    "generate": "Brainstorming can generate new ideas|头脑风暴可以产生新想法",
+    "illustrate": "The chart helps illustrate the main point|图表有助于阐明要点",
+    "indicate": "The data indicates a positive change|数据表明出现了积极的变化",
+    "inevitable": "Some difficulties are inevitable during study|学习过程中有些困难不可避免",
+    "involve": "The project will involve many different skills|这个项目会涉及多种不同能力",
+    "obtain": "You can obtain more information from the library|你可以从图书馆获取更多资料",
+    "pursue": "Many students pursue higher education after graduation|很多学生毕业后继续深造",
+    "relevant": "Please find materials relevant to your topic|请查找和你的主题相关的材料"
+  };
+  if (map[word]) return map[word];
+  const cnText = cn || word;
+  return `We learn to ${word} new skills|我们学习${cnText}新技能`;
+}
+
+function generateSentencesFromWords() {
+  const rawText = wordTextEl.value.trim();
+  if (!rawText) { sentTextEl.value = ""; checkDirty(); return; }
+  const lines = rawText.split("\n");
+  const out = [];
+  for (const line of lines) {
+    const idx = line.indexOf(",");
+    if (idx === -1) continue;
+    const w = line.slice(0, idx).trim();
+    const cn = line.slice(idx + 1).trim();
+    if (!w) continue;
+    out.push(getTextbookSentence(w, cn));
+  }
+  sentTextEl.value = out.join("\n");
+  checkDirty();
+}
+
+function parseWord(text) {
+  const arr = [];
+  const lines = text.trim().split("\n");
+  for (const line of lines) {
+    if (!line.trim()) continue;
+    const idx = line.indexOf(",");
+    if (idx === -1) continue;
+    const en = line.slice(0, idx).trim();
+    const cn = line.slice(idx + 1).trim();
+    if (en && cn) arr.push({ en, cn });
+  }
+  return arr;
+}
+
+function parseSent(text) {
+  const arr = [];
+  const lines = text.trim().split("\n");
+  for (const line of lines) {
+    if (!line.trim()) continue;
+    const idx = line.indexOf("|");
+    if (idx === -1) continue;
+    const enPart = line.slice(0, idx).trim();
+    const cnPart = line.slice(idx + 1).trim();
+    if (!enPart || !cnPart) continue;
+    const rawWords = enPart.split(/\s+/).filter(w => w);
+    const tokens = [];
+    for (const w of rawWords) {
+      const m = w.match(/^(.+?)([.,;:!?]+)$/);
+      if (m) {
+        tokens.push({ txt: m[1], isPunct: false });
+        tokens.push({ txt: m[2], isPunct: true });
+      } else {
+        tokens.push({ txt: w, isPunct: false });
+      }
+    }
+    if (tokens.length) arr.push({ tokens, showTip: cnPart });
+  }
+  return arr;
+}
+
+function loadLibFromText() {
+  WORD_LIST = parseWord(wordTextEl.value);
+  SENTENCE_LIST = parseSent(sentTextEl.value);
+  currentIndex = 0;
+  score = 0;
+  finished = false;
+  wrongBook = [];
+  lsSet(LS_KEYS.wrong, JSON.stringify(wrongBook));
+  markLoaded();
+  rebuildOrder();
+  renderWrongBook();
+  renderScore();
+  loadQuestion();
+}
+
+function rebuildOrder() {
+  const list = getCurrentList();
+  const idxs = list.map((_, i) => i);
+  questionOrder = orderMode === "rand" ? shuffle(idxs) : idxs;
+}
+
+function getCurrentQuestion() {
+  const list = getCurrentList();
+  if (questionOrder.length === 0) return null;
+  if (currentIndex >= questionOrder.length) return null;
+  return list[questionOrder[currentIndex]];
+}
+
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+function playTone(freq, duration) {
+  try {
+    initAudio();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.frequency.value = freq;
+    gain.gain.value = 0.25;
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+function playCorrect() { playTone(523, 0.15); setTimeout(() => playTone(659, 0.15), 120); }
+function playWrong() { playTone(220, 0.25); }
+
+function speakText(text) {
+  try {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getCurrentList() {
+  return currentMode === "word" ? WORD_LIST : SENTENCE_LIST;
+}
+
+function renderScore() {
+  scoreSpan.textContent = score;
+  const total = questionOrder.length || getCurrentList().length;
+  if (total === 0) progressSpan.textContent = "0/0";
+  else if (finished) progressSpan.textContent = `${total}/${total} ✅`;
+  else progressSpan.textContent = `${Math.min(currentIndex + 1, total)}/${total}`;
+}
+
+function addWrongBook(item) {
+  const key = currentMode + "|" + item.en;
+  if (!wrongBook.some(w => w.key === key)) {
+    wrongBook.push({
+      key,
+      mode: currentMode,
+      en: item.en,
+      cn: item.cn || item.showTip || "",
+      tip: item.showTip || item.cn || ""
+    });
+    lsSet(LS_KEYS.wrong, JSON.stringify(wrongBook));
+    renderWrongBook();
+  }
+}
+
+function removeWrongBook(mode, en) {
+  const key = mode + "|" + en;
+  wrongBook = wrongBook.filter(w => w.key !== key);
+  lsSet(LS_KEYS.wrong, JSON.stringify(wrongBook));
+  renderWrongBook();
+}
+
+function renderWrongBook() {
+  if (wrongBook.length === 0) { wrongBookEl.classList.remove("show"); return; }
+  wrongBookEl.classList.add("show");
+  wrongListEl.innerHTML = "";
+  wrongBook.forEach(w => {
+    const span = document.createElement("span");
+    span.className = "wrong-item";
+    span.innerHTML = `<span class="w-en">${w.en}</span><span class="w-cn">${w.cn}</span>`;
+    span.title = "点击跳转重做";
+    span.onclick = () => jumpToWrong(w);
+    wrongListEl.appendChild(span);
+  });
+}
+
+function jumpToWrong(w) {
+  if (w.mode !== currentMode) {
+    currentMode = w.mode;
+    modeBtns.forEach(b => b.classList.toggle("active", b.dataset.mode === currentMode));
+  }
+  const list = getCurrentList();
+  let pos = -1;
+  for (let i = 0; i < questionOrder.length; i++) {
+    const item = list[questionOrder[i]];
+    if (item && item.en === w.en) { pos = i; break; }
+  }
+  if (pos === -1) {
+    pos = list.findIndex(it => it.en === w.en);
+    if (pos === -1) return;
+  }
+  currentIndex = pos;
+  score = 0;
+  finished = false;
+  renderScore();
+  loadQuestion();
+}
+
+function makePiece(item, onClick) {
+  const span = document.createElement("span");
+  span.className = currentMode === "word" ? "letter-item" : "word-piece";
+  span.textContent = item.txt;
+  span.onclick = () => onClick(item);
+  return span;
+}
+
+function renderPool() {
+  optionPool.innerHTML = "";
+  if (poolArr.length === 0) {
+    const msg = document.createElement("span");
+    msg.className = "empty-pool-message";
+    msg.textContent = "（没有可选内容）";
+    optionPool.appendChild(msg);
+    return;
+  }
+  poolArr.forEach(item => {
+    const span = makePiece(item, (it) => {
+      if (answered) return;
+      const pos = answerSlots.findIndex(s => s === null);
+      if (pos === -1) return;
+      const pIdx = poolArr.findIndex(p => p.id === it.id);
+      if (pIdx === -1) return;
+      const moved = poolArr[pIdx];
+      poolArr.splice(pIdx, 1);
+      answerSlots[pos] = moved;
+      renderPool();
+      renderAnswerArea();
+      check();
+    });
+    optionPool.appendChild(span);
+  });
+}
+
+function renderAnswerArea() {
+  answerArea.innerHTML = "";
+  for (let i = 0; i < targetArr.length; i++) {
+    const t = targetArr[i];
+    if (t.isPunct) {
+      const span = document.createElement("span");
+      span.className = "punct-fixed";
+      span.textContent = t.txt;
+      answerArea.appendChild(span);
+      continue;
+    }
+    const slot = answerSlots[i];
+    if (slot) {
+      const span = makePiece(slot, (it) => {
+        if (answered) return;
+        const sIdx = answerSlots.findIndex(s => s && s.id === it.id);
+        if (sIdx === -1) return;
+        const moved = answerSlots[sIdx];
+        answerSlots[sIdx] = null;
+        poolArr.push(moved);
+        renderPool();
+        renderAnswerArea();
+        check();
+      });
+      span.title = "点击撤回";
+      answerArea.appendChild(span);
+    } else {
+      const ph = document.createElement("span");
+      ph.className = "letter-placeholder";
+      answerArea.appendChild(ph);
+    }
+  }
+}
+
+function showFeedback(text, isOk) {
+  feedbackDiv.style.display = "block";
+  feedbackDiv.textContent = text;
+  feedbackDiv.className = "feedback " + (isOk ? "correct" : "wrong");
+}
+
+function check() {
+  if (answered) return;
+  for (let i = 0; i < targetArr.length; i++) {
+    if (targetArr[i].isPunct) continue;
+    if (!answerSlots[i]) return;
+  }
+  let ok = true;
+  for (let i = 0; i < targetArr.length; i++) {
+    const t = targetArr[i];
+    if (t.isPunct) continue;
+    if (!answerSlots[i] || answerSlots[i].txt !== t.txt) { ok = false; break; }
+  }
+  if (ok) {
+    answered = true;
+    score += 10;
+    playCorrect();
+    showFeedback("✅ 答对啦！ +10 分", true);
+    const item = getCurrentQuestion();
+    if (item) removeWrongBook(currentMode, item.en);
+  } else {
+    playWrong();
+    showFeedback("❌ 顺序不对，点已选内容可撤回重排", false);
+    const item = getCurrentQuestion();
+    if (item) addWrongBook(item);
+  }
+  renderScore();
+}
+
+function loadQuestion() {
+  const list = getCurrentList();
+  answered = false;
+  poolArr = [];
+  nextId = 1;
+  targetArr = [];
+  finished = false;
+  resetBtn.disabled = false;
+  nextBtn.disabled = false;
+
+  if (list.length === 0) {
+    if (currentMode === "sentence") {
+      questionContent.innerHTML = `<div class="sentence-text" style="border-left-color:#f59e0b;">⚠️ 句子库为空，请先点击「✨ 根据单词批量生成配套句子」并「加载词库」。</div>`;
+    } else {
+      questionContent.innerHTML = `<div class="chinese-meaning" style="border-left-color:#94a3b8;">⚠️ 单词库为空，请在上方编辑区添加内容并点击「加载词库」。</div>`;
+    }
+    answerArea.innerHTML = "";
+    optionPool.innerHTML = "";
+    feedbackDiv.style.display = "none";
+    nextBtn.textContent = "下一题 →";
+    nextBtn.disabled = true;
+    resetBtn.disabled = true;
+    renderScore();
+    return;
+  }
+
+  if (currentIndex >= questionOrder.length) {
+    finished = true;
+    questionContent.innerHTML = `<div style="font-size:1.5rem;text-align:center;padding:20px;">🎉 全部题目完成！</div>`;
+    answerArea.innerHTML = "";
+    optionPool.innerHTML = "";
+    feedbackDiv.style.display = "none";
+    nextBtn.textContent = "完成 🎉";
+    nextBtn.disabled = true;
+    resetBtn.disabled = true;
+    renderScore();
+    return;
+  }
+
+  const item = list[questionOrder[currentIndex]];
+  feedbackDiv.style.display = "none";
+  nextBtn.textContent = "下一题 →";
+
+  if (currentMode === "word") {
+    targetArr = item.en.split("").filter(c => c !== " ").map(c => ({ txt: c, isPunct: false }));
+    questionContent.innerHTML = `<div class="chinese-meaning">中文释义：${item.cn}
+      <button class="speak-btn" id="speakBtn" title="朗读单词">🔊</button></div>`;
+  } else {
+    targetArr = item.tokens.map(t => ({ txt: t.txt, isPunct: t.isPunct }));
+    questionContent.innerHTML = `<div class="sentence-text">中文提示：${item.showTip}
+      <button class="speak-btn" id="speakBtn" title="朗读句子">🔊</button></div>
+      <div class="mode-tip">💡 按句子顺序从左到右点击单词</div>`;
+  }
+
+  const sb = document.getElementById("speakBtn");
+  if (sb) {
+    sb.onclick = () => {
+      const en = currentMode === "word" ? item.en : item.tokens.map(t => t.txt).join("");
+      speakText(en);
+    };
+  }
+
+  answerSlots = targetArr.map(t => t.isPunct ? { isPunct: true } : null);
+  const clickable = targetArr.filter(t => !t.isPunct);
+  poolArr = shuffle(clickable.map(t => ({ id: nextId++, txt: t.txt, isPunct: false })));
+
+  renderPool();
+  renderAnswerArea();
+  renderScore();
+}
+
+const modeBtns = document.querySelectorAll(".mode-btn");
+modeBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (dirtyHint.classList.contains("show")) {
+      const ok = confirm("词库有未加载的修改，切换模式将丢弃这些修改（当前词库仍为上次加载的）。是否继续？");
+      if (!ok) return;
+    }
+    modeBtns.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentMode = btn.dataset.mode;
+    lsSet(LS_KEYS.mode, currentMode);
+    currentIndex = 0;
+    score = 0;
+    finished = false;
+    rebuildOrder();
+    renderScore();
+    loadQuestion();
+  });
+});
+
+document.getElementById("genSentBtn").addEventListener("click", generateSentencesFromWords);
+document.getElementById("loadLibBtn").addEventListener("click", loadLibFromText);
+
+document.getElementById("clearStorageBtn").addEventListener("click", () => {
+  const ok = confirm("确定要清空本地存档吗？\n（词库编辑内容、错题本、出题模式都会恢复默认）");
+  if (!ok) return;
+  Object.values(LS_KEYS).forEach(k => lsRemove(k));
+  wordTextEl.value = DEFAULT_WORD_TEXT;
+  sentTextEl.value = DEFAULT_SENT_TEXT;
+  currentMode = "word";
+  orderMode = "seq";
+  wrongBook = [];
+  modeBtns.forEach(b => b.classList.toggle("active", b.dataset.mode === "word"));
+  orderSeqBtn.classList.add("active");
+  orderRandBtn.classList.remove("active");
+  loadLibFromText();
+  renderWrongBook();
+});
+
+const orderSeqBtn = document.getElementById("orderSeqBtn");
+const orderRandBtn = document.getElementById("orderRandBtn");
+orderSeqBtn.addEventListener("click", () => {
+  orderMode = "seq";
+  lsSet(LS_KEYS.order, "seq");
+  orderSeqBtn.classList.add("active");
+  orderRandBtn.classList.remove("active");
+  currentIndex = 0;
+  score = 0;
+  finished = false;
+  rebuildOrder();
+  renderScore();
+  loadQuestion();
+});
+orderRandBtn.addEventListener("click", () => {
+  orderMode = "rand";
+  lsSet(LS_KEYS.order, "rand");
+  orderRandBtn.classList.add("active");
+  orderSeqBtn.classList.remove("active");
+  currentIndex = 0;
+  score = 0;
+  finished = false;
+  rebuildOrder();
+  renderScore();
+  loadQuestion();
+});
+
+nextBtn.addEventListener("click", () => {
+  const list = getCurrentList();
+  if (list.length === 0) return;
+  if (currentIndex < questionOrder.length - 1) {
+    currentIndex++;
+    loadQuestion();
+  } else {
+    currentIndex = questionOrder.length;
+    loadQuestion();
+  }
+});
+
+resetBtn.addEventListener("click", () => {
+  const list = getCurrentList();
+  if (list.length === 0 || currentIndex >= questionOrder.length) return;
+  loadQuestion();
+  renderScore();
+});
+
+const DEFAULT_WORD_TEXT = `abandon,抛弃，放弃
+acquire,获得，取得
+adequate,足够的，适当的
+analyze,分析
+approach,方法；接近
+assess,评估，评价
+assume,假定，认为
+authority,权威；当局
+available,可获得的，有空的
+benefit,益处；有益于
+circumstance,情况，环境
+consequence,结果，后果
+considerable,相当大的，可观的
+contribute,贡献；促成
+convince,使信服，说服
+demonstrate,证明；展示
+efficient,高效的
+eliminate,消除，排除
+emphasize,强调，着重
+establish,建立，创建
+evaluate,评价，评估
+furthermore,此外，而且
+generate,产生，生成
+illustrate,说明，阐明
+indicate,表明，指示
+inevitable,不可避免的
+involve,包含；参与
+obtain,获得，得到
+pursue,追求；从事
+relevant,相关的，切题的
+adapt,适应；改编
+adjust,调整，适应
+advocate,提倡，拥护
+allocate,分配，拨出
+alter,改变，修改
+anticipate,预期，预料
+apparent,明显的，表面上的
+appeal,呼吁；吸引力
+apply,申请；应用
+appreciate,欣赏；感激
+appropriate,适当的，合适的
+approve,批准，赞成
+arise,出现，产生
+articulate,清晰表达
+assemble,集合，装配
+assert,断言，主张
+associate,联想；交往
+attach,附上，系上
+attain,达到，获得
+attribute,归因于；属性
+automatic,自动的
+aware,意识到的
+barrier,障碍，屏障
+bias,偏见，偏向
+brief,简短的，简要的
+budget,预算
+capable,有能力的
+capacity,容量；能力
+category,类别，范畴
+cease,停止，终止
+challenge,挑战
+characteristic,特征；典型的
+cite,引用，引证
+civil,公民的；文明的
+clarify,澄清，阐明
+classify,分类，归类
+coherent,连贯的，一致的
+coincide,巧合；一致
+collaborate,合作，协作
+collapse,崩溃，倒塌
+commit,承诺；犯（错）
+commodity,商品
+compensate,补偿，赔偿
+competent,有能力的，称职的
+compile,编译，汇编
+complement,补充，补足
+complex,复杂的
+comply,遵守，服从
+component,组成部分
+comprehensive,全面的，综合的
+comprise,包含，由…组成
+compromise,妥协，折中
+conceive,构想，设想
+concentrate,集中，专心
+concept,概念
+conclude,得出结论；结束
+concrete,具体的；混凝土
+condense,压缩，浓缩
+conduct,进行；行为
+confine,限制，局限
+confirm,确认，证实
+conflict,冲突，矛盾
+conform,遵守，符合
+confront,面对，对抗
+consent,同意，准许
+conserve,保存，节约
+consist,由…组成
+consistent,一致的，连贯的
+constitute,构成，组成
+constrain,约束，限制
+construct,建造，构建
+consult,咨询，请教
+consume,消耗，消费
+contemporary,当代的
+context,语境，背景
+continuous,连续的
+contract,合同；收缩
+contradict,反驳，矛盾
+contrary,相反的
+contrast,对比，对照
+convey,传达，表达
+cooperate,合作
+coordinate,协调，配合
+core,核心
+correspond,对应；通信
+crucial,关键的，至关重要的
+cultivate,培养，耕作
+currency,货币
+decay,衰退，腐烂
+decline,下降；拒绝
+dedicate,献身，致力于
+defect,缺陷，瑕疵
+define,定义，界定
+definite,明确的，确定的
+deliberate,故意的；深思熟虑的
+delicate,精致的；微妙的
+demonstrate,证明；展示
+denote,表示，意味着
+dense,密集的，稠密的
+depict,描绘，描述
+derive,源自，获得
+designate,指定，标明
+despite,尽管
+detect,察觉，发现
+determine,决定，确定
+device,装置，设备
+devise,设计，发明
+devote,致力于，献身
+diagnose,诊断
+differentiate,区分，区别
+diminish,减少，缩小
+discipline,纪律；学科
+disclose,揭露，透露
+discriminate,歧视；区分
+displace,取代，置换
+display,展示，显示
+dispose,处理，处置
+distinct,明显的；不同的
+distinguish,区分，辨别
+distribute,分配，分发
+diverse,多样的，不同的
+document,文件；记录
+dominate,支配，主导
+draft,草稿；起草
+dramatic,戏剧性的；显著的
+durable,耐用的
+dynamic,动态的；有活力的
+elaborate,详尽的；阐述
+element,元素，要素
+emerge,出现，浮现
+emphasize,强调
+empirical,经验的，实证的
+enable,使能够
+encounter,遭遇，遇到
+endure,忍受，持续
+enhance,增强，提高
+enormous,巨大的
+ensure,确保
+entitle,给予权利；题名
+equivalent,等同的
+essential,必要的，本质的
+establish,建立
+estimate,估计，评估
+ethical,道德的，伦理的
+evident,明显的
+evolve,演变，进化
+exceed,超过，超越
+exclude,排除，不包括
+exhibit,展览；表现出
+expand,扩展，扩大
+explicit,明确的，清楚的
+exploit,利用，开发
+expose,暴露，揭露
+extend,延伸，扩展
+external,外部的
+extract,提取，摘录
+facilitate,促进，使便利
+factor,因素
+feature,特征，特色
+federal,联邦的
+flexible,灵活的，可弯曲的
+fluctuate,波动，起伏
+focus,聚焦，重点
+format,格式；格式化
+formulate,制定，阐述
+foundation,基础，基金会
+fragment,碎片，片段
+framework,框架
+fundamental,基本的，根本的
+generate,产生
+genuine,真正的，真诚的
+grant,授予，拨款
+guarantee,保证，担保
+highlight,突出，强调
+hypothesis,假设
+identical,完全相同的
+identify,识别，确认
+ignore,忽视，忽略
+illustrate,说明
+imply,暗示，意味着
+impose,强加，征收
+incorporate,合并，包含
+indicate,表明
+individual,个人的；个体
+infer,推断，推论
+inherent,固有的，内在的
+inhibit,抑制，阻止
+initiate,发起，开始
+innovate,创新
+insight,洞察力，见解
+inspect,检查，视察
+integrate,整合，融合
+intense,强烈的，紧张的
+interact,互动，相互作用
+interpret,解释，口译
+intervene,干预，介入
+intricate,复杂的，精细的
+investigate,调查，研究
+invoke,调用，唤起
+isolate,隔离，孤立
+justify,证明…正当，辩护
+legislate,立法
+maintain,维持，保持
+manipulate,操纵，操作
+margin,边缘；利润
+mature,成熟的
+maximize,最大化
+mechanism,机制，机械装置
+mediate,调解，调停
+merge,合并，融合
+minimize,最小化
+modify,修改，调整
+monitor,监控，监视
+motivate,激励，激发
+mutual,相互的，共同的
+neglect,忽视，疏忽
+negotiate,谈判，协商
+neutral,中立的
+notion,概念，观念
+obscure,模糊的；使模糊
+observe,观察，遵守
+obstacle,障碍
+occupy,占据，占领
+occur,发生，出现
+offset,抵消，补偿
+ongoing,持续的，进行中的
+orient,定向，使适应
+overcome,克服，战胜
+overlap,重叠
+participate,参与，参加
+perceive,感知，察觉
+persist,坚持，持续
+perspective,视角，观点
+persuade,说服，劝说
+phenomenon,现象
+philosophy,哲学
+portion,部分，份额
+pose,摆姿势；造成
+positive,积极的，肯定的
+possess,拥有，占有
+potential,潜在的；潜力
+precise,精确的，准确的
+predict,预测，预言
+preliminary,初步的，预备的
+prescribe,开处方；规定
+preserve,保存，保护
+presume,假定，推测
+prevail,盛行，占优势
+prevent,防止，阻止
+primary,主要的，初级的
+principal,主要的；校长
+prior,先前的，优先的
+priority,优先，优先事项
+proceed,继续进行
+process,过程；处理
+prohibit,禁止
+promote,促进，提升
+propose,提议，建议
+prospect,前景，展望
+prove,证明，证实
+provide,提供
+publish,出版，发表
+purchase,购买
+pursue,追求
+qualify,使合格，取得资格
+quantify,量化
+radical,激进的；根本的
+random,随机的
+range,范围；变动
+rational,理性的，合理的
+react,反应
+recover,恢复，痊愈
+refine,精炼，改进
+reflect,反映，反思
+reform,改革
+regulate,调节，管理
+reinforce,加强，强化
+reject,拒绝，驳回
+relate,关联，叙述
+release,释放，发布
+reluctant,不情愿的
+rely,依赖，依靠
+render,呈现；使成为
+resolve,解决，决心
+restore,恢复，修复
+restrain,抑制，约束
+retain,保留，保持
+reveal,揭示，透露
+reverse,反转，颠倒
+revise,修订，复习
+rigid,僵硬的，严格的
+route,路线，途径
+satisfy,满足，使满意
+scheme,计划，方案
+scope,范围，视野
+secure,安全的；获得
+seek,寻找，追求
+select,选择，挑选
+sequence,顺序，序列
+simulate,模拟
+sole,唯一的，单独的
+somewhat,有点，稍微
+source,来源，源头
+specify,指定，明确说明
+speculate,推测，投机
+stable,稳定的
+strategy,策略，战略
+strengthen,加强，巩固
+stress,压力；强调
+structure,结构
+submit,提交，屈服
+subsequent,随后的，后来的
+substitute,替代，代替
+sufficient,足够的，充分的
+summarize,总结，概括
+supplement,补充，增补
+sustain,维持，支撑
+symbol,符号，象征
+tackle,处理，解决
+target,目标，靶子
+technique,技术，技巧
+temporary,临时的
+terminate,终止，结束
+theory,理论
+thereby,因此，从而
+thorough,彻底的，详尽的
+transform,转换，变革
+transmit,传输，传播
+treat,对待，治疗
+trigger,触发，引发
+ultimate,最终的，根本的
+undergo,经历，遭受
+undertake,承担，着手
+unique,独特的，唯一的
+utilize,利用
+valid,有效的，有根据的
+vary,变化，不同
+vehicle,车辆，工具
+venture,冒险，企业
+verify,验证，核实
+versatile,多才多艺的，通用的
+violate,违反，侵犯
+virtual,虚拟的，实际的
+visible,可见的，明显的
+voluntary,自愿的，志愿的
+warrant,保证；授权
+widespread,广泛的，普遍的
+withdraw,撤回，提取
+witness,目击，见证
+yield,产出，屈服`;
+
+const DEFAULT_SENT_TEXT = `We should not abandon our dreams|我们不应当放弃梦想
+Students acquire knowledge through learning|学生通过学习获取知识
+We need adequate preparation for the exam|我们需要为考试做好充分准备
+We analyze the problem carefully before making decisions|我们在做决定前仔细分析问题
+This is a useful approach to language learning|这是一种有效的语言学习方法
+Teachers assess students' progress regularly|老师定期评估学生的学习进展
+We cannot assume that everything will go well|我们不能假定一切都会顺利
+You should follow the guidance of the authority|你应当遵从权威的指引
+There are many useful resources available online|网上有很多可用的学习资源
+Reading regularly will benefit your vocabulary|坚持阅读有益于你的词汇积累
+We must stay calm under any circumstance|在任何情况下我们都要保持冷静
+Think carefully about the consequence of your choice|仔细考虑你的选择带来的后果
+He made considerable progress this term|这学期他取得了相当大的进步
+Everyone can contribute to the group discussion|每个人都可以为小组讨论出一份力
+I tried to convince him of the importance of practice|我努力说服他练习的重要性
+The example can demonstrate the rule clearly|这个例子可以清晰展示这条规则
+An efficient plan saves much time|高效的计划能节省大量时间
+We try to eliminate unnecessary mistakes|我们努力避免不必要的错误
+Professors emphasize the value of independent thinking|教授强调独立思考的价值
+They hope to establish a good learning habit|他们希望养成良好的学习习惯
+We evaluate our work after finishing the task|任务完成后我们评估自己的成果
+The book is useful; furthermore, it is easy to read|这本书很实用，而且通俗易懂
+Brainstorming can generate new ideas|头脑风暴可以产生新想法
+The chart helps illustrate the main point|图表有助于阐明要点
+The data indicates a positive change|数据表明出现了积极的变化
+Some difficulties are inevitable during study|学习过程中有些困难不可避免
+The project will involve many different skills|这个项目会涉及多种不同能力
+You can obtain more information from the library|你可以从图书馆获取更多资料
+Many students pursue higher education after graduation|很多学生毕业后继续深造
+Please find materials relevant to your topic|请查找和你的主题相关的材料
+We must adapt to the changing environment|我们必须适应不断变化的环境
+Please adjust your plan according to the schedule|请根据日程调整你的计划
+They advocate a healthier lifestyle|他们提倡更健康的生活方式
+The manager will allocate more funds to the project|经理将为该项目分配更多资金
+We should not alter the original design|我们不应改变原始设计
+We anticipate that the results will improve|我们预期结果会有所改善
+The problem is apparent to everyone|这个问题对每个人都是明显的
+The appeal of the book lies in its clarity|这本书的吸引力在于它的清晰
+You should apply the theory to practice|你应当把理论应用于实践
+We appreciate your help very much|我们非常感谢你的帮助
+Please use appropriate language in the report|请在报告中使用恰当的语言
+The committee will approve the new proposal|委员会将批准这项新提案
+New problems may arise during the project|项目过程中可能出现新问题
+She can articulate her ideas clearly|她能清晰地表达自己的想法
+The students assembled in the hall|学生们在礼堂集合
+He asserted that the plan was feasible|他断言这个计划是可行的
+We often associate success with hard work|我们常把成功与努力联系在一起
+Please attach the file to your email|请将文件附在邮件中
+They worked hard to attain their goals|他们努力实现自己的目标
+We attribute the success to teamwork|我们把成功归因于团队合作
+The system runs in an automatic mode|系统以自动模式运行
+We should be aware of the potential risks|我们应当意识到潜在风险
+Language is a barrier to communication|语言是交流的障碍
+We must avoid bias in our judgment|我们必须在判断中避免偏见
+Please give a brief introduction to the topic|请对该主题作简要介绍
+We need to plan the budget carefully|我们需要仔细规划预算
+She is capable of solving the problem|她有能力解决这个问题
+The hall has a capacity of five hundred|礼堂可容纳五百人
+This book belongs to the category of science|这本书属于科学类
+The noise ceased after midnight|午夜后噪音停止了
+Learning a new language is a big challenge|学习新语言是一个巨大挑战
+Patience is a characteristic of good teachers|耐心是好老师的特征
+Please cite the source in your paper|请在论文中引用来源
+We should protect civil rights for everyone|我们应当保护每个人的公民权利
+Please clarify your main argument|请澄清你的主要论点
+We can classify these materials by topic|我们可以按主题对这些材料分类
+The essay should be coherent and clear|文章应当连贯清晰
+Our interests coincide on this issue|我们在这个问题上兴趣一致
+They collaborate closely on the research|他们在研究上密切合作
+The old building collapsed in the storm|那座旧楼在风暴中倒塌
+She committed herself to the project|她全身心投入这个项目
+This commodity is in great demand|这种商品需求很大
+The company will compensate for the loss|公司将赔偿损失
+She is a competent manager|她是一位称职的经理
+Please compile the data into a report|请将数据汇编成报告
+This method can complement the existing one|这种方法可以补充现有方法
+The problem is more complex than it seems|这个问题比看起来更复杂
+All staff must comply with the rules|所有员工必须遵守规定
+Trust is a key component of friendship|信任是友谊的关键组成部分
+The report gives a comprehensive analysis|报告给出了全面的分析
+The team comprises experts from different fields|团队由不同领域的专家组成
+We should not compromise on safety|我们不应在安全上妥协
+It is hard to conceive such a plan|很难构想出这样的计划
+Please concentrate on your study|请专心学习
+The concept is easy to understand|这个概念容易理解
+We can conclude that the plan works|我们可以得出结论：这个计划可行
+Please give a concrete example|请给出一个具体的例子
+The report was condensed into two pages|报告被压缩成两页
+They conducted a survey among students|他们在学生中进行了一项调查
+Please confine your answer to the question|请把你的回答限制在问题范围内
+The results confirm our hypothesis|结果证实了我们的假设
+There is a conflict between the two plans|两个计划之间存在冲突
+We must conform to the safety standards|我们必须符合安全标准
+We should confront the difficulty bravely|我们应当勇敢面对困难
+The manager consented to the request|经理同意了这个请求
+We must conserve natural resources|我们必须保护自然资源
+The team consists of ten members|团队由十名成员组成
+The results are consistent with our theory|结果与我们的理论一致
+These factors constitute the main problem|这些因素构成了主要问题
+Time constrains our plan|时间限制了我们的计划
+They plan to construct a new bridge|他们计划建造一座新桥
+Please consult your teacher for advice|请向老师咨询建议
+The machine consumes a lot of energy|这台机器消耗大量能源
+We study contemporary literature|我们学习当代文学
+The meaning depends on the context|意思取决于语境
+We need continuous practice to improve|我们需要持续练习才能进步
+They signed a contract yesterday|他们昨天签了合同
+His actions contradict his words|他的行为与言语相矛盾
+The result is contrary to our expectation|结果与我们的预期相反
+The contrast between the two is clear|两者之间的对比很明显
+Words can convey deep emotions|言语能传达深层情感
+We should cooperate with each other|我们应当相互合作
+Please coordinate the work among the team|请在团队中协调工作
+Reading is the core of language learning|阅读是语言学习的核心
+The results correspond to our prediction|结果与我们的预测相符
+Time management is crucial for success|时间管理对成功至关重要
+We should cultivate good reading habits|我们应当培养良好的阅读习惯
+The currency of this country is stable|这个国家的货币稳定
+The old building began to decay|那座旧楼开始腐朽
+Sales declined sharply last year|去年销售额急剧下降
+She dedicated her life to education|她献身于教育事业
+We found a defect in the machine|我们在机器中发现了一个缺陷
+Please define the term clearly|请清晰地定义这个术语
+We need a definite answer by Friday|我们需要在周五前得到明确答复
+He made a deliberate mistake|他故意犯了一个错误
+The glass is delicate and easy to break|这个玻璃精致但易碎
+The symbol denotes a new beginning|这个符号表示新的开始
+The city has a dense population|这座城市人口密集
+The painting depicts a peaceful scene|这幅画描绘了一个宁静的场景
+Many words derive from Latin|许多词源自拉丁语
+The red color designates danger|红色表示危险
+Despite the rain, they continued the game|尽管下雨，他们仍继续比赛
+The doctor detected a minor problem|医生发现了一个小问题
+We must determine the cause of the error|我们必须确定错误的原因
+This device can save much energy|这个装置能节省大量能源
+They devised a new method for teaching|他们设计了一种新教学方法
+She devoted herself to scientific research|她致力于科学研究
+Doctors can diagnose the disease early|医生可以早期诊断疾病
+We should differentiate between right and wrong|我们应当区分对错
+The pain will diminish gradually|疼痛会逐渐减轻
+Discipline is important in learning|纪律在学习中很重要
+The company disclosed the new plan|公司透露了新计划
+We must not discriminate against others|我们不应歧视他人
+The new machine will displace the old one|新机器将取代旧机器
+Please display your work on the board|请在板上展示你的作品
+We should dispose of waste properly|我们应当妥善处理废物
+There is a distinct difference between them|它们之间有明显的区别
+Please distinguish the two concepts|请区分这两个概念
+They distribute food to the poor|他们向穷人分发食物
+The city has a diverse culture|这座城市有多元文化
+Please document the process carefully|请仔细记录过程
+The team dominated the game|这支队伍主导了比赛
+Please draft a plan for the project|请为项目起草一份计划
+The change was dramatic and sudden|这个变化既显著又突然
+This material is durable and cheap|这种材料耐用且便宜
+The market is dynamic and changing|市场是动态且变化的
+Please elaborate on your idea|请详细阐述你的想法
+Honesty is an important element of trust|诚实是信任的重要元素
+New problems emerged during the test|测试过程中出现了新问题
+The study gives empirical evidence|这项研究提供了实证证据
+This app enables us to learn anywhere|这个应用使我们能随时随地学习
+We encountered many difficulties|我们遇到了许多困难
+She endured the pain bravely|她勇敢地忍受着疼痛
+Good habits enhance learning efficiency|好习惯能提高学习效率
+The building is enormous in size|这座建筑规模巨大
+Please ensure that the door is locked|请确保门已锁好
+Everyone is entitled to education|每个人都有受教育的权利
+The two plans are equivalent in value|这两个计划价值相当
+Water is essential for life|水对生命至关重要
+We estimate the cost at one thousand|我们估计成本为一千
+We should follow ethical principles|我们应当遵循道德原则
+It is evident that he is right|很明显他是对的
+Language evolves over time|语言随时间演变
+The results exceed our expectations|结果超出了我们的预期
+Please exclude him from the list|请把他从名单中排除
+The museum will exhibit ancient art|博物馆将展出古代艺术
+The company plans to expand its business|公司计划扩展业务
+Please give explicit instructions|请给出明确的指示
+We should exploit every opportunity|我们应当利用每一个机会
+The report exposes the real problem|报告揭露了真正的问题
+Please extend the deadline by one week|请把截止日期延长一周
+The external environment is changing|外部环境在变化
+We can extract useful information|我们可以提取有用信息
+This tool can facilitate our work|这个工具能促进我们的工作
+Time is a key factor in success|时间是成功的关键因素
+The new feature is easy to use|新功能易于使用
+The system is flexible and powerful|系统灵活而强大
+Prices fluctuate with the market|价格随市场波动
+Please focus on the main problem|请聚焦主要问题
+Please format the document properly|请正确格式化文档
+We need to formulate a clear plan|我们需要制定清晰的计划
+Education is the foundation of society|教育是社会的基础
+The glass broke into fragments|玻璃碎成了碎片
+The theory provides a useful framework|这个理论提供了有用的框架
+Reading is a fundamental skill|阅读是一项基本技能
+Her support is genuine and warm|她的支持真诚而温暖
+The school granted him a scholarship|学校授予他奖学金
+We guarantee the quality of the product|我们保证产品的质量
+The report highlights the key points|报告突出了关键点
+We need to test this hypothesis|我们需要检验这个假设
+The two pictures are identical|这两幅图完全相同
+Please identify the main problem|请识别主要问题
+We should not ignore the warning|我们不应忽视警告
+The data implies a positive trend|数据暗示了积极的趋势
+The government imposed new taxes|政府征收了新税
+The plan incorporates many ideas|这个计划融合了许多想法
+The results indicate a clear trend|结果表明了清晰的趋势
+Each individual has a role to play|每个人都有作用要发挥
+We can infer the answer from the context|我们可以从语境推断答案
+Trust is inherent in friendship|信任是友谊中固有的
+This medicine can inhibit the virus|这种药能抑制病毒
+We should initiate a new project|我们应当发起一个新项目
+The company encourages staff to innovate|公司鼓励员工创新
+The book offers new insights|这本书提供了新见解
+The manager will inspect the factory|经理将视察工厂
+We should integrate theory with practice|我们应当把理论与实践结合
+The competition is intense this year|今年的竞争很激烈
+Students interact with teachers in class|学生在课堂上与老师互动
+Please interpret the results carefully|请仔细解释结果
+The teacher intervened in the discussion|老师介入了讨论
+The problem is intricate and complex|这个问题复杂而精细
+We need to investigate the cause|我们需要调查原因
+The new rule will be invoked soon|新规则很快会被援引
+The village was isolated by the snow|村庄被雪隔离
+We must justify our decision|我们必须为我们的决定辩护
+The government plans to legislate on this issue|政府计划就此问题立法
+We must maintain a positive attitude|我们必须保持积极的态度
+The data is easy to manipulate|这些数据容易被操纵
+The company has a large profit margin|公司有较大的利润率
+The fruit is not yet mature|水果还未成熟
+We should maximize the use of resources|我们应当最大化利用资源
+The mechanism of the machine is complex|这台机器的机制很复杂
+The teacher mediated between the students|老师在学生之间调解
+The two companies will merge next year|两家公司明年将合并
+We should minimize the risk of error|我们应当最小化错误风险
+Please modify the plan as needed|请根据需要修改计划
+The teacher will monitor our progress|老师将监控我们的进展
+Good teachers motivate students to learn|好老师激励学生去学习
+We should build mutual trust|我们应当建立相互信任
+We should not neglect small details|我们不应忽视小细节
+They will negotiate the contract|他们将谈判合同
+We should remain neutral in the debate|我们应当在辩论中保持中立
+The notion of success varies by culture|成功的概念因文化而异
+The meaning is obscure and unclear|意思模糊不清
+We should observe the rules carefully|我们应当仔细遵守规则
+Lack of money is a major obstacle|缺钱是一个主要障碍
+The army occupied the city|军队占领了城市
+The accident occurred at midnight|事故发生在午夜
+The benefits offset the costs|收益抵消了成本
+We need ongoing support from the team|我们需要团队持续的支持
+The course is oriented to beginners|这门课程面向初学者
+We can overcome the difficulty together|我们可以一起克服困难
+The two tasks overlap in time|两个任务在时间上重叠
+Students participate in class discussions|学生参与课堂讨论
+We can perceive a change in the air|我们能察觉到空气中的变化
+If you persist, you will succeed|如果你坚持，就会成功
+We should see the problem from a new perspective|我们应当从新视角看问题
+She tried to persuade him to stay|她试图说服他留下
+This phenomenon is worth studying|这个现象值得研究
+We should study philosophy to think deeply|我们应当学习哲学以深入思考
+A portion of the money is saved|一部分钱存了起来
+The question poses many difficulties|这个问题造成了许多困难
+We should keep a positive attitude|我们应当保持积极态度
+She possesses great talent|她拥有巨大天赋
+He has the potential to become a leader|他有潜力成为领导者
+We need precise data for the report|我们需要精确的数据来做报告
+Experts predict a rise in prices|专家预测价格会上涨
+We should do a preliminary study first|我们应当先做初步研究
+The doctor prescribed some medicine|医生开了一些药
+We must preserve our cultural heritage|我们必须保护文化遗产
+I presume that he will come|我推测他会来
+Justice will prevail in the end|正义最终会占上风
+We must prevent the spread of disease|我们必须防止疾病传播
+The primary goal is to learn|主要目标是学习
+The principal spoke at the ceremony|校长在典礼上讲话
+Please finish the task prior to the deadline|请在截止日期前完成任务
+Safety is our top priority|安全是我们的首要任务
+We can proceed with the plan|我们可以继续推进计划
+We need to process the data|我们需要处理这些数据
+The school prohibits smoking|学校禁止吸烟
+We should promote healthy habits|我们应当促进健康习惯
+She proposed a new idea|她提出了一个新想法
+The prospect of the job is good|这份工作的前景不错
+The results prove the theory|结果证明了理论
+The library provides free books|图书馆提供免费书籍
+They will publish the book next year|他们明年将出版这本书
+She purchased a new car|她买了一辆新车
+We should pursue our dreams|我们应当追求梦想
+She is qualified to teach English|她有资格教英语
+We need to quantify the results|我们需要量化结果
+The change was radical and sudden|这个变化激进且突然
+The choice is entirely random|这个选择完全是随机的
+The price range is wide|价格范围很广
+We should make a rational decision|我们应当做出理性的决定
+Students react quickly to the change|学生对变化反应很快
+He recovered from the illness quickly|他很快从疾病中恢复
+We need to refine the plan|我们需要改进计划
+The results reflect our effort|结果反映了我们的努力
+The education system needs reform|教育系统需要改革
+We must regulate the market|我们必须调控市场
+The teacher reinforced the idea|老师强化了这个观点
+The committee rejected the proposal|委员会否决了提案
+We should relate theory to practice|我们应当把理论与实际联系起来
+The company will release a new product|公司将发布新产品
+She was reluctant to leave|她不情愿离开
+We rely on the internet for information|我们依赖互联网获取信息
+The service rendered great help|这项服务提供了很大帮助
+We must resolve the problem quickly|我们必须迅速解决问题
+The old building was restored|那座旧楼被修复了
+We should restrain our emotions|我们应当克制情绪
+We must retain the original meaning|我们必须保留原意
+The results reveal a clear pattern|结果揭示了一个清晰的模式
+Please reverse the order of the list|请颠倒列表的顺序
+Please revise the essay carefully|请仔细修订文章
+The rules are rigid and strict|规则僵化而严格
+The route to the top is steep|通往山顶的路线很陡
+We should satisfy the customers' needs|我们应当满足客户的需求
+The scheme was carefully designed|这个方案经过精心设计
+The scope of the study is narrow|研究范围很窄
+We must secure the door before leaving|离开前我们必须锁好门
+We should seek the truth|我们应当寻求真理
+Please select the correct answer|请选择正确答案
+The sequence of events is clear|事件顺序很清楚
+We can simulate the real situation|我们可以模拟真实情况
+She is the sole owner of the shop|她是商店的唯一所有者
+The result is somewhat surprising|结果有点令人惊讶
+We need to find the source of the problem|我们需要找到问题的根源
+Please specify your requirements|请明确说明你的要求
+Experts speculate about the cause|专家推测原因
+The market is stable and strong|市场稳定而强劲
+We need a good strategy for the exam|我们需要一个好的考试策略
+We should strengthen our team|我们应当加强团队
+Stress is a common problem|压力是一个常见问题
+We need to understand the structure of the essay|我们需要理解文章的结构
+Please submit your report by Friday|请在周五前提交报告
+The subsequent events proved our point|随后的事件证明了我们的观点
+We should find a substitute for the material|我们应当找一种材料的替代品
+The evidence is sufficient for the case|证据对此案是充分的
+Please summarize the main points|请总结要点
+We need a supplement to the plan|我们需要一个补充计划
+We must sustain our effort for years|我们必须持续努力数年
+The dove is a symbol of peace|鸽子是和平的象征
+We need to tackle the problem together|我们需要一起解决问题
+Our target is to finish by June|我们的目标是六月前完成
+This technique can save much time|这项技术能节省大量时间
+The arrangement is only temporary|这个安排只是临时的
+The company will terminate the contract|公司将终止合同
+We should study the theory carefully|我们应当仔细学习理论
+The plan failed; thereby, we lost the chance|计划失败了，因此我们失去了机会
+We need a thorough investigation|我们需要彻底的调查
+The internet can transform our lives|互联网能改变我们的生活
+The signal can transmit data quickly|信号能快速传输数据
+We should treat others with respect|我们应当尊重他人
+The event triggered a big change|这个事件引发了大变化
+The ultimate goal is to succeed|最终目标是成功
+She had to undergo a lot of pain|她不得不经历许多痛苦
+They will undertake the new task|他们将承担新任务
+Each person is unique in the world|每个人在世界上都是独一无二的
+We should utilize every resource|我们应当利用每一份资源
+The evidence is valid and reliable|证据有效且可靠
+The prices vary from store to store|价格因商店而异
+The vehicle broke down on the road|车辆在路上抛锚了
+They started a new business venture|他们开创了一项新业务
+Please verify the information first|请先核实信息
+He is a versatile and talented person|他是一位多才多艺的人
+We should not violate the rules|我们不应当违反规则
+The virtual meeting was very useful|虚拟会议非常有用
+The problem is visible to everyone|这个问题对每个人都是可见的
+We should do voluntary work|我们应当做志愿工作
+We need a warrant for the search|我们需要搜查令
+The change is widespread in the country|这个变化在全国广泛存在
+He had to withdraw from the game|他不得不退出比赛
+She witnessed the accident yesterday|她昨天目击了事故
+The farm yields a good harvest|农场产出了好收成`;
+
+(function init() {
+  const savedWord = lsGet(LS_KEYS.wordText, "");
+  const savedSent = lsGet(LS_KEYS.sentText, "");
+  wordTextEl.value = savedWord || DEFAULT_WORD_TEXT;
+  sentTextEl.value = savedSent || DEFAULT_SENT_TEXT;
+
+  const savedMode = lsGet(LS_KEYS.mode, "word");
+  if (savedMode === "sentence" || savedMode === "word") {
+    currentMode = savedMode;
+    modeBtns.forEach(b => b.classList.toggle("active", b.dataset.mode === currentMode));
+  }
+
+  const savedOrder = lsGet(LS_KEYS.order, "seq");
+  orderMode = savedOrder === "rand" ? "rand" : "seq";
+  if (orderMode === "rand") {
+    orderRandBtn.classList.add("active");
+    orderSeqBtn.classList.remove("active");
+  }
+
+  try {
+    const savedWrong = JSON.parse(lsGet(LS_KEYS.wrong, "[]"));
+    if (Array.isArray(savedWrong)) wrongBook = savedWrong;
+  } catch (e) { wrongBook = []; }
+  renderWrongBook();
+
+  loadLibFromText();
+  checkDirty();
+})();
+</script>
+</body>
+</html>
